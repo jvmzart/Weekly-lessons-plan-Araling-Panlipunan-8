@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MATATAG Weekly Lesson Plan Generator</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fb;
+        }
+        /* Custom scrollbar style for the table container */
+        .table-container::-webkit-scrollbar {
+            height: 8px;
+        }
+        .table-container::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1; /* slate-300 */
+            border-radius: 4px;
+        }
+        .editable-field:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px #3b82f6; /* blue-500 ring */
+            background-color: #e5e7eb; /* gray-200 */
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-7xl mx-auto">
+        <!-- HEADER -->
+        <header class="text-center mb-8">
+            <h1 class="text-3xl md:text-4xl font-extrabold text-blue-800">MATATAG Weekly Lesson Plan Generator</h1>
+            <p class="text-gray-600 mt-1">Isang *Editable* na Canvas para sa Araling Panlipunan</p>
+        </header>
+
+        <!-- PLAN DETAILS CARD -->
+        <div class="bg-white shadow-xl rounded-xl p-6 mb-8 border-t-4 border-blue-500">
+            <h2 class="text-xl font-bold text-gray-700 mb-4 border-b pb-2">I. Mga Detalye ng Plano (Plan Details)</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                <div class="flex items-center space-x-2">
+                    <span class="font-semibold w-24 text-gray-500">Subject:</span>
+                    <span contenteditable="true" class="editable-field p-1 rounded w-full border border-gray-200">Araling Panlipunan</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <span class="font-semibold w-24 text-gray-500">Baitang:</span>
+                    <span contenteditable="true" class="editable-field p-1 rounded w-full border border-gray-200">Grade 8</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <span class="font-semibold w-24 text-gray-500">Duration:</span>
+                    <span contenteditable="true" class="editable-field p-1 rounded w-full border border-gray-200">5 Araw (Lunes – Biyernes)</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <span class="font-semibold w-24 text-gray-500">Paksa:</span>
+                    <span contenteditable="true" class="editable-field p-1 rounded w-full border border-gray-200 font-semibold text-blue-700">B. Ang Daigdig Pagkaraan ng Digmaan</span>
+                </div>
+            </div>
+
+            <!-- WEEKLY LEARNING COMPETENCY (WLC) -->
+            <div class="mt-6 border-t pt-4">
+                <h3 class="font-bold text-gray-700 mb-2">C. Weekly Learning Competency (WLC)</h3>
+                <div class="bg-blue-50 p-3 rounded-lg border border-blue-200">
+                    <p class="font-bold text-blue-800 mb-2">Ang Mag-aaral:</p>
+                    <ol class="list-decimal list-inside space-y-1 text-gray-700">
+                        <li contenteditable="true" class="editable-field p-1 rounded w-full">**Sinusuri** ang mga sanhi at bunga ng Great Depression sa pandaigdigang politika at lipunan;</li>
+                        <li contenteditable="true" class="editable-field p-1 rounded w-full">**Tinutukoy** ang istruktural na kalakasan at kahinaan ng League of Nations bilang isang institusyon ng kapayapaan; at</li>
+                        <li contenteditable="true" class="editable-field p-1 rounded w-full">**Iniuugnay** ang panlipunang epekto ng Spanish Flu sa pangkalahatang atmospera ng kawalang-tatag sa pagitan ng mga digmaan (inter-war period).</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5-DAY PLAN TABLE -->
+        <div class="bg-white shadow-xl rounded-xl p-6 border-t-4 border-green-500 mb-8">
+            <h2 class="text-xl font-bold text-gray-700 mb-4 border-b pb-2">II. 5-Araw na Balangkas at Layunin (5-Day Objectives)</h2>
+
+            <!-- Table Container for Horizontal Scroll on small screens -->
+            <div class="overflow-x-auto table-container">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-20">Araw</th>
+                            <th class="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-40">Pangunahing Paksa (Focus)</th>
+                            <th class="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Layunin (Lesson Objectives)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lessonPlanBody" class="bg-white divide-y divide-gray-200 text-sm">
+                        <!-- Row 1: Lunes -->
+                        <tr>
+                            <td class="px-3 py-3 font-semibold text-gray-700 bg-blue-50">Lunes</td>
+                            <td contenteditable="true" class="px-3 py-3 editable-field bg-blue-50">Kontrasta at Bunga ng Una (WWI)</td>
+                            <td contenteditable="true" class="px-3 py-3 editable-field">Natutukoy ang mga pangunahing probisyon ng **Treaty of Versailles** at nahihinuha kung paano ito naging ugat ng krisis sa hinaharap.</td>
+                        </tr>
+                        <!-- Row 2: Martes -->
+                        <tr>
+                            <td class="px-3 py-3 font-semibold text-gray-700 bg-green-50">Martes</td>
+                            <td contenteditable="true" class="px-3 py-3 editable-field bg-green-50">Pagtatatag ng League of Nations</td>
+                            <td contenteditable="true" class="px-3 py-3 editable-field">Nasusuri ang istruktura at layunin ng Liga, at natutukoy ang mga **istruktural na kahinaan** (hal. kawalan ng enforcement power).</td>
+                        </tr>
+                        <!-- Row 3: Miyerkules -->
+                        <tr>
+                            <td class="px-3 py-3 font-semibold text-gray-700 bg-yellow-50">Miyerkules</td>
+                            <td contenteditable="true" class="px-3 py-3 editable-field bg-yellow-50">Ang Spanish Flu Pandemic</td>
+                            <td contenteditable="true" class="px-3 py-3 editable-field">Natutukoy at nasusuri ang pinagmulan, pagkalat, at **panlipunang epekto** ng Spanish Flu sa gitna ng digmaan.</td>
+                        </tr>
+                        <!-- Row 4: Huwebes -->
+                        <tr>
+                            <td class="px-3 py-3 font-semibold text-gray-700 bg-red-50">Huwebes</td>
+                            <td contenteditable="true" class="px-3 py-3 editable-field bg-red-50">Great Depression</td>
+                            <td contenteditable="true" class="px-3 py-3 editable-field">Natutukoy ang mga sanhi (**Stock Market Crash, Bank Failures**) at bunga ng Great Depression; Nasusuri ang epekto nito sa politika.</td>
+                        </tr>
+                        <!-- Row 5: Biyernes -->
+                        <tr>
+                            <td class="px-3 py-3 font-semibold text-white bg-indigo-500">Biyernes</td>
+                            <td contenteditable="true" class="px-3 py-3 editable-field bg-indigo-100">Ang Pangkalahatang Sintesis</td>
+                            <td contenteditable="true" class="px-3 py-3 editable-field bg-indigo-100">**Naipakikita ang ugnayan** ng lahat ng aralin, at nakalilikha ng **Performance Task** (Advocacy Campaign) bilang sintesis ng mga aral.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- GAWAIN / ASSESSMENT CARD -->
+        <div class="bg-white shadow-xl rounded-xl p-6 border-t-4 border-indigo-500 mb-8">
+            <h2 class="text-xl font-bold text-gray-700 mb-4 border-b pb-2">III. Mga Kasanayan at Gawain (Skills and Activities)</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
+                <div>
+                    <h3 class="font-bold text-indigo-700 mb-2">Pangunahing Kasanayan</h3>
+                    <ul class="list-disc list-inside space-y-1 text-gray-700">
+                        <li contenteditable="true" class="editable-field p-1 rounded">Critical Thinking</li>
+                        <li contenteditable="true" class="editable-field p-1 rounded">Pagsusuri ng *Sources*</li>
+                        <li contenteditable="true" class="editable-field p-1 rounded">Pag-uugnay ng Sanhi at Bunga</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold text-indigo-700 mb-2">Pagtatasa (Assessment)</h3>
+                    <ul class="list-disc list-inside space-y-1 text-gray-700">
+                        <li contenteditable="true" class="editable-field p-1 rounded">T-Chart (Kalakasan/Kahinaan)</li>
+                        <li contenteditable="true" class="editable-field p-1 rounded">Concept Mapping (Cause and Effect)</li>
+                        <li contenteditable="true" class="editable-field p-1 rounded">Performance Task (Advocacy Campaign)</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold text-indigo-700 mb-2">Pangkalahatang Aral</h3>
+                    <p contenteditable="true" class="editable-field p-2 bg-indigo-50 rounded-lg text-gray-800 border border-indigo-200">Ang **Inter-war Period** ay isang serye ng magkakaugnay na krisis (politikal, sosyal, at ekonomiko) na naghanda sa Daigdig para sa Ikalawang Digmaang Pandaigdig.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ACTION BUTTONS -->
+        <div class="flex justify-center space-x-4">
+            <button onclick="simulateDownload()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg shadow-lg transition duration-300 transform hover:scale-105">
+                ⬇️ I-download ang Lesson Plan (PDF/DOC)
+            </button>
+        </div>
+        
+        <p class="text-center text-xs text-gray-400 mt-6">
+            *Tandaan: Ang aktwal na pag-download ng file ay sinimulan sa console para sa demonstration. Lahat ng teksto sa itaas ay *editable*.
+        </p>
+
+    </div>
+
+    <script>
+        function simulateDownload() {
+            // Function to simulate a download action by logging the plan content
+            const title = document.querySelector('h1').textContent;
+            const wlcContent = document.querySelector('.bg-blue-50').innerText;
+            const tableBody = document.getElementById('lessonPlanBody');
+            let tableContent = [];
+            
+            tableBody.querySelectorAll('tr').forEach(row => {
+                const day = row.querySelector('td:nth-child(1)').textContent;
+                const topic = row.querySelector('td:nth-child(2)').textContent;
+                const objective = row.querySelector('td:nth-child(3)').textContent;
+                tableContent.push({ Day: day, Topic: topic, Objective: objective });
+            });
+
+            const planData = {
+                Title: title,
+                WLC: wlcContent,
+                FiveDayPlan: tableContent
+            };
+
+            // Instead of actual file download, we log the structured data to the console.
+            console.log("--- Lesson Plan Content Ready for Download ---");
+            console.log(JSON.stringify(planData, null, 2));
+            
+            // User feedback message box (since we cannot use alert())
+            const downloadButton = document.querySelector('button');
+            const originalText = downloadButton.textContent;
+            downloadButton.textContent = '✅ Naka-save na ang Plan! (Tingnan ang Console)';
+            downloadButton.classList.remove('bg-blue-600');
+            downloadButton.classList.add('bg-green-600');
+            
+            setTimeout(() => {
+                downloadButton.textContent = originalText;
+                downloadButton.classList.remove('bg-green-600');
+                downloadButton.classList.add('bg-blue-600');
+            }, 3000);
+        }
+
+        // Set focus/blur listeners for better UX on editable fields
+        document.querySelectorAll('.editable-field').forEach(field => {
+            field.addEventListener('focus', () => {
+                field.classList.remove('bg-gray-100', 'bg-blue-50', 'bg-green-50', 'bg-yellow-50', 'bg-red-50', 'bg-indigo-100');
+                field.classList.add('ring-2', 'ring-blue-300', 'shadow-md');
+            });
+            field.addEventListener('blur', () => {
+                field.classList.remove('ring-2', 'ring-blue-300', 'shadow-md');
+                // Re-apply original background if necessary (for the table rows)
+                const row = field.closest('tr');
+                if (row) {
+                    const day = row.querySelector('td:first-child').textContent.trim();
+                    if (day === 'Lunes' && field.cellIndex === 1) field.classList.add('bg-blue-50');
+                    if (day === 'Martes' && field.cellIndex === 1) field.classList.add('bg-green-50');
+                    if (day === 'Miyerkules' && field.cellIndex === 1) field.classList.add('bg-yellow-50');
+                    if (day === 'Huwebes' && field.cellIndex === 1) field.classList.add('bg-red-50');
+                    if (day === 'Biyernes' && field.cellIndex === 1) field.classList.add('bg-indigo-100');
+                    if (day === 'Lunes' && field.cellIndex === 2) field.classList.add('bg-white');
+                    if (day === 'Martes' && field.cellIndex === 2) field.classList.add('bg-white');
+                    if (day === 'Miyerkules' && field.cellIndex === 2) field.classList.add('bg-white');
+                    if (day === 'Huwebes' && field.cellIndex === 2) field.classList.add('bg-white');
+                    if (day === 'Biyernes' && field.cellIndex === 2) field.classList.add('bg-indigo-100');
+                } else {
+                    field.classList.add('bg-gray-100');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
